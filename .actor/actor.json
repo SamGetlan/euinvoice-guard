@@ -1,9 +1,10 @@
 {
   "actorSpecification": 1,
   "name": "eu-einvoice-en16931-validator-converter",
-  "title": "EU E-Invoice Guard — EN 16931, Peppol BIS 3.0, XRechnung & Factur-X Validator",
+  "title": "EU E-Invoice Guard — EN 16931, Peppol & XRechnung Validator",
   "description": "Validate UBL 2.1 and Factur-X/ZUGFeRD CII XML invoices against EN 16931, Peppol BIS 3.0, and XRechnung 3.0 rules, parse XML to JSON, or generate compliant UBL 2.1 XML from JSON. MCP-ready.",
   "version": "1.0",
   "input": "./INPUT_SCHEMA.json",
+  "output": "./output_schema.json",
   "dockerfile": "./Dockerfile"
 }

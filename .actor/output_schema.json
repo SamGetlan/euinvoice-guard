@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "EU E-Invoice Guard Output",
+  "description": "Validation reports, parsed normalized JSON invoices, or generated UBL 2.1 XML stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Processed E-Invoice Results",
+      "description": "Dataset items containing EN 16931 / Peppol BIS 3.0 / XRechnung 3.0 validation reports, parsed invoice JSON, or validated UBL 2.1 XML.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
