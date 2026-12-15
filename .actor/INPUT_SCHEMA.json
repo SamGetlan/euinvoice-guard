@@ -6,6 +6,7 @@
     "action": {
       "title": "Action",
       "type": "string",
+      "description": "Operation to perform: validate XML against EN 16931/Peppol/XRechnung, parse XML to JSON, or generate compliant UBL 2.1 XML from JSON.",
       "enum": ["validate", "parse", "generate_ubl"],
       "default": "validate",
       "editor": "select"
@@ -13,6 +14,7 @@
     "profile": {
       "title": "Compliance Profile",
       "type": "string",
+      "description": "European e-invoicing compliance profile to enforce: en16931, peppol (BIS Billing 3.0), or xrechnung (Germany 3.0).",
       "enum": ["en16931", "peppol", "xrechnung"],
       "default": "xrechnung",
       "editor": "select"
@@ -20,11 +22,13 @@
     "xml": {
       "title": "XML Invoice (for validate/parse)",
       "type": "string",
+      "description": "Raw UBL 2.1 or UN/CEFACT CII (Factur-X / ZUGFeRD) XML invoice string.",
       "editor": "textarea"
     },
     "invoiceJson": {
       "title": "Invoice JSON (for generate_ubl)",
       "type": "object",
+      "description": "Structured invoice JSON payload used when action is generate_ubl.",
       "editor": "json"
     }
   }
