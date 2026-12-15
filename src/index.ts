@@ -6,7 +6,7 @@ import { handleMcpRequest } from "./mcp.js";
 import { buildOpenApiSpec } from "./openapi.js";
 import { parseInvoiceXml } from "./parser.js";
 import type { ComplianceProfile, GenerateInvoiceInput } from "./types.js";
-import { renderLandingHtml } from "./ui.js";
+import { EUINVOICE_SEO_PAGES, renderLandingHtml, renderSitemapXml } from "./ui.js";
 import { validateInvoiceXml } from "./validator.js";
 
 export interface Env {
@@ -89,9 +89,16 @@ async function extractXmlPayload(c: { req: { header: (k: string) => string | und
   };
 }
 
-app.get("/", (c) => {
+for (const pagePath of Object.keys(EUINVOICE_SEO_PAGES)) {
+  app.get(pagePath, (c) => {
+    const origin = new URL(c.req.url).origin;
+    return c.html(renderLandingHtml(c.env?.RAPIDAPI_URL ?? "https://rapidapi.com", origin, pagePath));
+  });
+}
+
+app.get("/sitemap.xml", (c) => {
   const origin = new URL(c.req.url).origin;
-  return c.html(renderLandingHtml(c.env?.RAPIDAPI_URL ?? "https://rapidapi.com", origin));
+  return c.body(renderSitemapXml(origin), 200, { "Content-Type": "application/xml; charset=utf-8" });
 });
 
 app.get("/health", (c) =>
@@ -105,7 +112,26 @@ app.get("/health", (c) =>
 
 app.get("/openapi.json", (c) => c.json(buildOpenApiSpec(new URL(c.req.url).origin)));
 
-app.get("/robots.txt", (c) => c.text("User-agent: *\nAllow: /\nDisallow: /v1/\nDisallow: /api/\n"));
+app.get("/robots.txt", (c) => {
+  const origin = new URL(c.req.url).origin;
+  return c.text(`User-agent: *\nAllow: /\nDisallow: /v1/\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`);
+});
+
+app.get("/api/demo/tax-id", (c) => {
+  const ip = c.req.header("cf-connecting-ip") ?? c.req.header("x-forwarded-for") ?? "local";
+  if (!checkDemoRateLimit(ip)) {
+    return c.json({ error: "Demo rate limit reached. Get a free API key on RapidAPI." }, 429);
+  }
+  const iban = c.req.query("iban");
+  const vatId = c.req.query("vat_id");
+  if (!iban && !vatId) {
+    return c.json({ error: "Provide iban or vat_id" }, 400);
+  }
+  const out: Record<string, unknown> = {};
+  if (iban) out["iban"] = validateIban(iban);
+  if (vatId) out["vat_id"] = validateEuVatId(vatId);
+  return c.json(out);
+});
 
 app.post("/api/demo/validate", async (c) => {
   if (c.env?.PUBLIC_DEMO_ENABLED === "false") {
