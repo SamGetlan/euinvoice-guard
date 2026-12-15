@@ -2,11 +2,13 @@
 
 [![Live Web Validator](https://img.shields.io/badge/Web%20Validator-Live-10b981)](https://euinvoice-api.getlancreations.workers.dev)
 [![RapidAPI](https://img.shields.io/badge/API-RapidAPI%20Hub-3b82f6)](https://rapidapi.com/SamGetlan/api/eu-e-invoice-guard-en-16931-peppol-xrechnung)
+[![Apify Store](https://img.shields.io/badge/Apify%20Actor-Pay%20Per%20Event-ff9012)](https://apify.com/getlan_creations/euinvoice-guard)
 
 Stateless, zero-storage European e-invoicing validator, parser, and UBL 2.1 XML generator running on Cloudflare Workers—no Java/KoSIT container required.
 
 - **Free Interactive Web Validator:** https://euinvoice-api.getlancreations.workers.dev
 - **Hosted REST API (RapidAPI Hub):** https://rapidapi.com/SamGetlan/api/eu-e-invoice-guard-en-16931-peppol-xrechnung
+- **No-Code / Bulk / AI Agent (MCP) on Apify Store:** https://apify.com/getlan_creations/euinvoice-guard
 - **OpenAPI 3.0 Spec:** https://euinvoice-api.getlancreations.workers.dev/openapi.json
 
 ## Supported Standards & Rules
