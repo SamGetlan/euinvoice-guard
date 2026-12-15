@@ -1,0 +1,31 @@
+{
+  "title": "EU E-Invoice Guard Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "action": {
+      "title": "Action",
+      "type": "string",
+      "enum": ["validate", "parse", "generate_ubl"],
+      "default": "validate",
+      "editor": "select"
+    },
+    "profile": {
+      "title": "Compliance Profile",
+      "type": "string",
+      "enum": ["en16931", "peppol", "xrechnung"],
+      "default": "xrechnung",
+      "editor": "select"
+    },
+    "xml": {
+      "title": "XML Invoice (for validate/parse)",
+      "type": "string",
+      "editor": "textarea"
+    },
+    "invoiceJson": {
+      "title": "Invoice JSON (for generate_ubl)",
+      "type": "object",
+      "editor": "json"
+    }
+  }
+}
